@@ -1663,6 +1663,36 @@ void Send_Fvector_to_EXT(int DevIdx, uint8_t MS_ID, uint8_t modeID, int16_t coef
 	TxSDO(DevIdx);
 }
 
+void Send_pMMG1n2(int MD_idx)
+{
+    DOPI_PDOUnit_t pdo_unit;
+    DOPI_ClearPDO(&pdo_msg);
+
+//    userCtrlObj[MD_idx].data.motor_auxiliary_input = pMMG;
+    pdo_unit = DOPI_CreatePDOUnit(TASK_ID_MIDLEVEL, PDO_ID_MIDLEVEL_PMMG1, &RK_Sagittal.pMMG1A_press);
+    DOPI_AppendPDO(&pdo_unit, &pdo_msg);
+
+    pdo_unit = DOPI_CreatePDOUnit(TASK_ID_MIDLEVEL, PDO_ID_MIDLEVEL_PMMG1, &RK_Sagittal.pMMG1A_press);
+    DOPI_AppendPDO(&pdo_unit, &pdo_msg);
+
+    TxPDO(MD_idx);
+}
+
+void Send_pMMG3n4(int MD_idx)
+{
+    DOPI_PDOUnit_t pdo_unit;
+    DOPI_ClearPDO(&pdo_msg);
+
+//    userCtrlObj[MD_idx].data.motor_auxiliary_input = pMMG;
+    pdo_unit = DOPI_CreatePDOUnit(TASK_ID_MIDLEVEL, PDO_ID_MIDLEVEL_PMMG3, &RK_Sagittal.pMMG3A_press);
+    DOPI_AppendPDO(&pdo_unit, &pdo_msg);
+
+    pdo_unit = DOPI_CreatePDOUnit(TASK_ID_MIDLEVEL, PDO_ID_MIDLEVEL_PMMG4, &RK_Sagittal.pMMG4A_press);
+    DOPI_AppendPDO(&pdo_unit, &pdo_msg);
+
+    TxPDO(MD_idx);
+}
+
 void Send_pMMG1(int MD_idx)
 {
     DOPI_PDOUnit_t pdo_unit;
@@ -1700,6 +1730,18 @@ void Send_pMMG3(int MD_idx)
 }
 
 void Send_pMMG4(int MD_idx)
+{
+    DOPI_PDOUnit_t pdo_unit;
+    DOPI_ClearPDO(&pdo_msg);
+
+//    userCtrlObj[MD_idx].data.motor_auxiliary_input = pMMG;
+    pdo_unit = DOPI_CreatePDOUnit(TASK_ID_MIDLEVEL, PDO_ID_MIDLEVEL_F_VECTOR_INPUT, &RK_Sagittal.pMMG4A_press);
+    DOPI_AppendPDO(&pdo_unit, &pdo_msg);
+
+    TxPDO(MD_idx);
+}
+
+void Send_pMMG5(int MD_idx)
 {
     DOPI_PDOUnit_t pdo_unit;
     DOPI_ClearPDO(&pdo_msg);

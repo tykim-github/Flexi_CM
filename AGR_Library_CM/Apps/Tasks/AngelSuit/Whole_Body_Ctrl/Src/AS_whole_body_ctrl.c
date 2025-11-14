@@ -1156,11 +1156,15 @@ static void StateEnable_Run(void)
 //		}
 	}
 
+	if (wholeBodyCtrlLoopCnt % 2 == 0) {
+		Send_pMMG1(RH_SAGITAL);
+		Send_pMMG2(RH_SAGITAL);
+	}
+	else if (wholeBodyCtrlLoopCnt % 2 == 1) {
+		Send_pMMG3(LH_SAGITAL);
+		Send_pMMG4(LH_SAGITAL);
 
-	Send_pMMG1(RH_SAGITAL);
-	Send_pMMG2(RH_SAGITAL);
-	Send_pMMG3(LH_SAGITAL);
-	Send_pMMG4(LH_SAGITAL);
+	}
 
 	wholeBodyCtrlLoopCnt++;
 	prev_manu_mode = manu_mode;
